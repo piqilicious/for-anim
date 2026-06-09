@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+<title>For Anim ❤️</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+overflow:hidden;
+height:100vh;
+
+background:
+radial-gradient(circle at top left,
+rgba(255,0,120,.35),
+transparent 30%),
+
+radial-gradient(circle at bottom right,
+rgba(255,0,120,.25),
+transparent 40%),
+
+linear-gradient(
+180deg,
+#050010,
+#13001d,
+#2a0038
+);
+}
+
+/* STARS */
+
+.star{
+position:absolute;
+width:2px;
+height:2px;
+background:white;
+border-radius:50%;
+animation:twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle{
+
+from{
+opacity:.2;
+}
+
+to{
+opacity:1;
+}
+
+}
+
+/* FLOATING HEARTS */
+
+.floatHeart{
+position:absolute;
+font-size:28px;
+color:#ff5ea8;
+opacity:.15;
+animation:floatUp linear infinite;
+}
+
+@keyframes floatUp{
+
+from{
+transform:translateY(110vh);
+}
+
+to{
+transform:translateY(-120vh);
+}
+
+}
+
+/* LANDING */
+
+#landing{
+
+position:absolute;
+
+width:100%;
+height:100%;
+
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+
+z-index:10;
+
+transition:1s;
+}
+
+#landing h1{
+
+font-size:4rem;
+
+font-weight:300;
+
+letter-spacing:8px;
+
+color:white;
+
+text-shadow:
+0 0 10px #ff5ea8,
+0 0 20px #ff5ea8,
+0 0 40px #ff5ea8;
+}
+
+#landing h2{
+
+margin-top:10px;
+
+font-style:italic;
+
+font-weight:300;
+
+color:#ff9ac4;
+}
+
+#heartBtn{
+
+margin-top:40px;
+
+width:130px;
+height:130px;
+
+border:none;
+border-radius:50%;
+
+cursor:pointer;
+
+background:#ff4f96;
+
+color:white;
+
+font-size:50px;
+
+box-shadow:
+0 0 20px #ff4f96,
+0 0 50px #ff4f96,
+0 0 100px #ff4f96;
+
+animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+
+0%{
+transform:scale(1);
+}
+
+50%{
+transform:scale(1.1);
+}
+
+100%{
+transform:scale(1);
+}
+
+}
+
+/* HEART SCENE */
+
+#heartScene{
+
+display:none;
+
+position:absolute;
+
+width:100%;
+height:100%;
+}
+
+.word{
+
+position:absolute;
+
+font-size:13px;
+
+font-weight:500;
+
+white-space:nowrap;
+
+color:#ff9ac4;
+
+opacity:0;
+
+text-shadow:
+0 0 4px #ff5ea8,
+0 0 10px #ff5ea8;
+
+transition:
+left 2.5s ease,
+top 2.5s ease,
+opacity 1s ease;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="landing">
+
+<h1>press here</h1>
+<h2>to see a surprise</h2>
+
+<button id="heartBtn">❤️</button>
+
+</div>
+
+<div id="heartScene"></div>
+
+<script>
+
+/* STARS */
+
+for(let i=0;i<250;i++){
+
+const star=document.createElement("div");
+
+star.className="star";
+
+star.style.left=Math.random()*100+"vw";
+star.style.top=Math.random()*100+"vh";
+
+document.body.appendChild(star);
+
+}
+
+/* FLOATING HEARTS */
+
+for(let i=0;i<15;i++){
+
+const h=document.createElement("div");
+
+h.className="floatHeart";
+
+h.innerHTML="❤";
+
+h.style.left=Math.random()*100+"vw";
+
+h.style.animationDuration=
+(8+Math.random()*8)+"s";
+
+document.body.appendChild(h);
+
+}
+
+/* BUTTON */
+
+document.getElementById("heartBtn")
+.onclick=()=>{
+
+document.getElementById("landing")
+.style.opacity="0";
+
+setTimeout(()=>{
+
+document.getElementById("landing")
+.style.display="none";
+
+document.getElementById("heartScene")
+.style.display="block";
+
+createHeart();
+
+},1000);
+
+};
+
+/* CREATE HEART */
+
+function createHeart(){
+
+const scene =
+document.getElementById("heartScene");
+
+const centerX =
+window.innerWidth/2;
+
+const centerY =
+window.innerHeight/2;
+
+const points=[];
+
+/* FILLED HEART */
+
+for(let scale=1;scale>=0.2;scale-=0.12){
+
+for(let t=0;t<Math.PI*2;t+=0.08){
+
+let x=
+scale*16*Math.pow(Math.sin(t),3);
+
+let y=
+scale*(
+13*Math.cos(t)
+-5*Math.cos(2*t)
+-2*Math.cos(3*t)
+-Math.cos(4*t)
+);
+
+points.push({
+
+x:centerX+x*30,
+y:centerY-y*30
+
+});
+
+}
+
+}
+
+/* WORDS */
+
+points.forEach((p,index)=>{
+
+const span =
+document.createElement("span");
+
+span.className="word";
+
+span.innerText="I love you";
+
+span.style.left=
+Math.random()*window.innerWidth+"px";
+
+span.style.top=
+Math.random()*window.innerHeight+"px";
+
+scene.appendChild(span);
+
+setTimeout(()=>{
+
+span.style.opacity="1";
+
+span.style.left=p.x+"px";
+span.style.top=p.y+"px";
+
+},index*4);
+
+});
+
+}
+
+</script>
+
+</body>
+</html>
